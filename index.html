@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>👻 GHOST — Ultra-Safe Signals (2 Hours)</title>
+<style>
+  :root{
+    --bg:#080a12; --ink:#e9ecf4; --muted:#a5b4fc; --edge:#1b2240; --card:#0e1221;
+    --ok:#34d399; --mid:#f59e0b; --glow1:#7c3aed; --glow2:#22d3ee; --glow3:#f472b6; --glow4:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink); background:
+      radial-gradient(1200px 800px at 100% 0%, rgba(34,211,238,.08), transparent 60%),
+      radial-gradient(1000px 700px at 0% 100%, rgba(124,58,237,.08), transparent 60%),
+      linear-gradient(180deg, #090b13 0%, #080a12 100%);
+    font:15px/1.6 ui-sans-serif,system-ui,Segoe UI,Roboto,Ubuntu,Arial;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1080px;margin:26px auto;padding:0 16px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  h1{margin:0;font-size:20px;font-weight:900;color:#e9d5ff;display:flex;gap:10px;align-items:center}
+  .tag{font-size:12px;color:#bcd1ff;background:#0a0f24;border:1px solid #233059;padding:4px 10px;border-radius:999px}
+  .grid{display:grid;gap:16px;margin-top:14px}
+  @media(min-width:980px){.grid{grid-template-columns:1.15fr .85fr}}
+
+  .card{
+    position:relative;
+    background:linear-gradient(180deg, rgba(20,24,45,.72), rgba(12,15,28,.72));
+    border:1px solid var(--edge); border-radius:18px; padding:16px;
+    box-shadow:0 0 0 1px rgba(124,58,237,.12) inset, 0 30px 60px rgba(0,0,0,.45),
+               0 12px 28px rgba(34,211,238,.12);
+  }
+  .ghost-wrap{position:relative;height:160px;margin-bottom:8px}
+  .ghost{
+    width:140px;height:140px;position:absolute;left:50%;top:6px;transform:translateX(-50%);
+    -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="%23fff" d="M128 16c-53 0-96 43-96 96v96c0 7 9 10 13 5l19-21c3-4 9-4 12 0l18 20c3 4 9 4 12 0l18-20c3-4 9-4 12 0l18 20c3 4 9 4 12 0l19-21c4-5 13-2 13 5V112c0-53-43-96-96-96zM92 96a12 12 0 1 1 0-24a12 12 0 0 1 0 24zm72 0a12 12 0 1 1 0-24a12 12 0 0 1 0 24z"/></svg>') center/contain no-repeat;
+            mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="%23fff" d="M128 16c-53 0-96 43-96 96v96c0 7 9 10 13 5l19-21c3-4 9-4 12 0l18 20c3 4 9 4 12 0l18-20c3-4 9-4 12 0l18 20c3 4 9 4 12 0l19-21c4-5 13-2 13 5V112c0-53-43-96-96-96zM92 96a12 12 0 1 1 0-24a12 12 0 0 1 0 24zm72 0a12 12 0 1 1 0-24a12 12 0 0 1 0 24z"/></svg>') center/contain no-repeat;
+    background:conic-gradient(from 0deg, var(--glow1), var(--glow2), var(--glow3), var(--glow4), var(--glow1));
+    animation:float 4s ease-in-out infinite, hue 6s linear infinite, glow 2.5s ease-in-out infinite;
+    filter:drop-shadow(0 0 24px rgba(124,58,237,.45));
+    border-radius:26px;
+  }
+  @keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-18px)}}
+  @keyframes hue{0%{filter:hue-rotate(0deg) drop-shadow(0 0 24px rgba(124,58,237,.45));}
+                 50%{filter:hue-rotate(180deg) drop-shadow(0 0 28px rgba(34,211,238,.45));}
+                100%{filter:hue-rotate(360deg) drop-shadow(0 0 24px rgba(244,114,182,.45));}}
+  @keyframes glow{0%,100%{opacity:.95}50%{opacity:.85}}
+
+  textarea,select,button{
+    width:100%; background:#0b1022; color:var(--ink); border:1px solid #263055;
+    border-radius:12px; padding:12px; outline:none; transition:.2s;
+  }
+  textarea{min-height:160px; resize:vertical; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+  textarea:focus, select:focus{border-color:#445bff; box-shadow:0 0 0 3px rgba(68,91,255,.15)}
+  label{font-size:12px;color:#c7cbe8;display:block;margin-bottom:6px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .footer{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .btn{
+    background:linear-gradient(135deg, rgba(124,58,237,.95), rgba(34,211,238,.95));
+    border:none; color:#fff; font-weight:800; cursor:pointer; border-radius:14px; padding:12px 14px;
+    box-shadow:0 12px 24px rgba(124,58,237,.25), 0 8px 24px rgba(34,211,238,.18);
+  }
+  .btn:disabled{opacity:.45; filter:saturate(.4); cursor:not-allowed}
+  .btn-ghost{background:#0b1022;border:1px solid #2a3561;color:#cbd5ff}
+  .hint{font-size:12px;color:#9fb4ff}
+  .error{color:#fecaca;font-size:12px}
+
+  .cols{display:grid;gap:16px;margin-top:12px}
+  @media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+  .col .title{font-weight:900; letter-spacing:.3px; margin-bottom:8px; color:#e9d5ff}
+  .signals{display:grid;gap:10px}
+  .sig{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 14px; border:1px solid #263055; border-radius:14px;
+    background:linear-gradient(180deg, rgba(15,20,40,.78), rgba(9,12,24,.78));
+    box-shadow:0 8px 24px rgba(0,0,0,.25), inset 0 0 0 1px rgba(124,58,237,.08);
+  }
+  .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;
+       background:linear-gradient(160deg, rgba(124,58,237,.22), rgba(34,211,238,.18));
+       border:1px solid #3b2d71;color:#e9d5ff}
+  .time{font-size:16px;font-weight:800}
+  .od{font-size:13px;color:#cbd5ff}
+  .badge{font-size:11px;border-radius:999px;padding:5px 10px;border:1px solid transparent}
+  .ultra{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.35);color:#052}
+
+  .copy{padding:8px 12px;border-radius:12px;border:1px solid #2a3561;background:#0b1022;color:#cbd5ff;cursor:pointer}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>👻 GHOST — Ultra-Safe Signals (Next 2 Hours)</h1>
+      <div class="tag">Paste last hour highs → Get 20 Super Signals</div>
+    </header>
+
+    <div class="card ghost-wrap">
+      <div class="ghost" aria-hidden="true"></div>
+    </div>
+
+    <div class="grid">
+      <!-- INPUT -->
+      <div class="card">
+        <label for="data">📝 Last hour HIGH odds (one per line)</label>
+        <textarea id="data" placeholder="Examples:
+16:24 191.85
+16:37 183.10
+16:41 45.85
+16:51 33.49
+(Also accepts HH:MM:SS and optional trailing x)"></textarea>
+
+        <div class="row" style="margin-top:10px">
+          <div>
+            <label>Merge within (minutes)</label>
+            <select id="merge">
+              <option>1</option>
+              <option selected>2</option>
+              <option>3</option>
+            </select>
+          </div>
+          <div>
+            <label>Signals per hour (fixed)</label>
+            <select id="perHour">
+              <option>10</option>
+              <option selected>10</option>
+              <option>12</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="footer">
+          <button id="upload" class="btn">⬆️ Upload & Lock Hours</button>
+          <button id="gen" class="btn-ghost" disabled>⚡ Generate Ultra-Safe (20)</button>
+          <span class="hint">Output = Hour+1 (10) + Hour+2 (10) • Low-safe odds bands.</span>
+          <div id="err" class="error"></div>
+        </div>
+      </div>
+
+      <!-- OUTPUT -->
+      <div class="card">
+        <div class="cols">
+          <div class="col">
+            <div class="title">⏱ Hour +1 — Ultra-Safe (10)</div>
+            <div id="out1" class="signals"></div>
+            <div class="footer"><button id="copy1" class="copy">📋 Copy Hour+1</button></div>
+          </div>
+          <div class="col">
+            <div class="title">⏱ Hour +2 — Ultra-Safe (10)</div>
+            <div id="out2" class="signals"></div>
+            <div class="footer"><button id="copy2" class="copy">📋 Copy Hour+2</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(()=> {
+  const $ = id => document.getElementById(id);
+  const txt = $('data'), upload = $('upload'), gen = $('gen'), err = $('err');
+  const out1 = $('out1'), out2 = $('out2'), copy1 = $('copy1'), copy2 = $('copy2');
+  const mergeSel = $('merge'), perHourSel = $('perHour');
+
+  let bases = [];     // [{time:'HH:MM', odd: Number, tmin: minutes}]
+  let nextStart = 0;  // minutes from midnight for Hour+1 start
+
+  // Helpers
+  const toMin = t => { const p=t.split(':').map(n=>parseInt(n,10)); return p[0]*60 + p[1]; }
+  const toHHMM = m => { m = (m%(24*60)+24*60)%(24*60); const h=Math.floor(m/60), mm=m%60; return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0'); }
+
+  function parse(raw){
+    const lines = raw.split('\n').map(s=>s.trim()).filter(Boolean), arr=[];
+    for(const ln of lines){
+      const m = ln.match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s+(\d+(?:\.\d+)?)(x)?$/i);
+      if(!m) continue;
+      const time = m[1].slice(0,5);
+      const odd = parseFloat(m[2]);
+      arr.push({time, odd, tmin: toMin(time)});
+    }
+    arr.sort((a,b)=>a.tmin-b.tmin);
+    return arr;
+  }
+
+  // Gap rules → [min, max] minutes offsets (primary echo)
+  function baseRange(odd){
+    if(odd>=1500) return [22,30]; // mega-mega
+    if(odd>=500)  return [20,28]; // mega
+    if(odd>=150)  return [15,22]; // very high
+    if(odd>=100)  return [15,20];
+    if(odd>=70)   return [10,15];
+    if(odd>=40)   return [7,12];
+    if(odd>=20)   return [5,8];
+    return [3,5];
+  }
+  // Low-safe odds text
+  function oddsBand(odd){
+    if(odd>=150) return '15x–22x';
+    if(odd>=70)  return '12x–20x';
+    if(odd>=40)  return '10x–18x';
+    if(odd>=20)  return '8x–14x';
+    return '7x–12x';
+  }
+  // Weight for ranking
+  const weight = o => o>=1500?5:o>=500?4.5:o>=150?4:o>=100?3.5:o>=70?3:o>=40?2:o>=20?1.5:1;
+
+  // Build candidates that fall within [start, end)
+  function candidatesForWindow(start, end, mergeWithin){
+    // offsets = primary echos (a, mid, b) + long echoes (~ +60m)
+    const cand=[];
+    for(const b of bases){
+      const [a,bmax] = baseRange(b.odd);
+      const mid = Math.round((a+bmax)/2);
+      const primary = Array.from(new Set([a,mid,bmax]));
+      const long    = primary.map(x => x+60); // second-hour echo from same base
+
+      for(const g of primary.concat(long)){
+        const t = b.tmin + g;
+        if(t>=start && t<end){
+          cand.push({
+            at: t,
+            hhmm: toHHMM(t),
+            score: weight(b.odd),
+            band: oddsBand(b.odd),
+            note: `+${g}m from ${b.time} • ${b.odd.toFixed(2)}x`
+          });
+        }
+      }
+    }
+    // rank by score then time
+    cand.sort((x,y)=> y.score-x.score || x.at-y.at);
+
+    // merge near times (<= mergeWithin minutes), keep higher score first
+    const keep=[], used=[];
+    for(const c of cand){
+      if(used.every(t => Math.abs(t-c.at) > mergeWithin)){
+        keep.push(c); used.push(c.at);
+      }
+    }
+    return keep;
+  }
+
+  // Ensure at least N signals by padding plausible windows
+  function enforceMinimum(list, N, start, end, mergeWithin){
+    if(list.length >= N) return list.slice(0,N);
+
+    // create evenly distributed fallback anchors across the hour
+    const span = end - start;
+    const step = Math.max(4, Math.floor(span / (N+1))); // ~4–5 min spacing
+    const anchors = [];
+    for(let i=1;i<=N;i++) anchors.push(start + i*step);
+
+    // project anchors near strongest bases (snap to nearest minute not clashing)
+    const extra=[];
+    for(const a of anchors){
+      if(extra.length + list.length >= N) break;
+      const snap = Math.max(start, Math.min(end-1, a));
+      // avoid clashes with existing items
+      const clash = list.some(c=>Math.abs(c.at - snap)<=mergeWithin) || extra.some(c=>Math.abs(c.at - snap)<=mergeWithin);
+      if(!clash){
+        // choose band from top base (use median strength)
+        const band = (list[0]?.band) || '10x–18x';
+        extra.push({at:snap, hhmm:toHHMM(snap), score:1.2, band, note:'auto-pad (distribution)'});
+      }
+    }
+
+    const merged = [...list, ...extra].sort((a,b)=>a.at-b.at).slice(0,N);
+    return merged;
+  }
+
+  function render(list, node){
+    node.innerHTML='';
+    list.forEach((c,i)=>{
+      const row = document.createElement('div');
+      row.className='sig';
+      row.innerHTML = `
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="num">${i+1}</div>
+          <div>
+            <div class="time">Signal ${i+1} – ${c.hhmm}</div>
+            <div class="od">Ultra-Safe: <b>${c.band}</b> • <span class="hint">${c.note}</span></div>
+          </div>
+        </div>
+        <div class="badge ultra">🟢 ULTRA-SAFE</div>`;
+      node.appendChild(row);
+    });
+  }
+
+  upload.addEventListener('click', ()=>{
+    err.textContent='';
+    bases = parse(txt.value);
+    if(!bases.length){ err.textContent='⚠️ No valid rows. Use "HH:MM ODD" per line (e.g., 16:37 183.10).'; return; }
+    const last = bases[bases.length-1].tmin;
+    nextStart = (Math.floor(last/60)+1)*60; // start of next hour
+    gen.disabled = false;
+    err.textContent = `✅ Data locked. Hour+1 = ${toHHMM(nextStart)}–${toHHMM(nextStart+59)}, Hour+2 = ${toHHMM(nextStart+60)}–${toHHMM(nextStart+119)}.`;
+  });
+
+  gen.addEventListener('click', ()=>{
+    err.textContent='';
+    if(!bases.length){ err.textContent='⚠️ Upload data first.'; return; }
+    const mergeWithin = parseInt(mergeSel.value,10);
+    const perHour = parseInt(perHourSel.value,10); // fixed ≥10
+
+    const h1s = candidatesForWindow(nextStart, nextStart+60, mergeWithin);
+    const h2s = candidatesForWindow(nextStart+60, nextStart+120, mergeWithin);
+
+    // Enforce at least N signals per hour (pad if needed)
+    const H1 = enforceMinimum(h1s, perHour, nextStart, nextStart+60, mergeWithin);
+    const H2 = enforceMinimum(h2s, perHour, nextStart+60, nextStart+120, mergeWithin);
+
+    render(H1, out1);
+    render(H2, out2);
+  });
+
+  function copyBox(node){
+    const lines = [...node.querySelectorAll('.sig')].map(el=>{
+      const t = el.querySelector('.time').textContent.trim();
+      const o = el.querySelector('.od').textContent.replace(/\s+/g,' ').trim();
+      return `${t} – ${o}`;
+    });
+    if(!lines.length) return;
+    navigator.clipboard.writeText(lines.join('\n'));
+  }
+  copy1.addEventListener('click', ()=>{ copyBox(out1); copy1.textContent='✅ Copied'; setTimeout(()=>copy1.textContent='📋 Copy Hour+1',1200); });
+  copy2.addEventListener('click', ()=>{ copyBox(out2); copy2.textContent='✅ Copied'; setTimeout(()=>copy2.textContent='📋 Copy Hour+2',1200); });
+})();
+</script>
+</body>
+</html>l
